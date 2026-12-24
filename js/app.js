@@ -39,6 +39,13 @@ function vestir() {
 form.addEventListener('change', vestir);
 form.addEventListener('submit', (e) => e.preventDefault());
 
+/* En el celular se elige una parte a la vez */
+const fichas = $$('[role=tab]', form);
+fichas.forEach((f, i) => {
+  f.addEventListener('click', () => { form.dataset.ver = f.id.slice(6); fichas.forEach((o) => { o.setAttribute('aria-selected', o === f); o.tabIndex = o === f ? 0 : -1; }); });
+  f.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const o = fichas[(i + d + fichas.length) % fichas.length]; o.focus(); o.click(); } });
+});
+
 /* El letrero se corta al ancho exacto de la ventana */
 const letrero = $('#letrero');
 function ajustarLetrero() {
@@ -62,13 +69,13 @@ function ajustarLineas() {
   }
   ajustado.offsetWidth; for (const f of filas) f.style.transition = '';
 }
-document.fonts.ready.then(ajustarLineas);
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); document.fonts.ready.then(ajustarLineas); } }, { rootMargin: '150% 0px' }).observe(ajustado); // mide mucho: solo al acercarse
 
 /* Barra */
 let antes = scrollY;
 addEventListener('scroll', () => {
   const y = scrollY, b = $('#barra');
-  b.classList.toggle('sobre', y > innerHeight * .6); b.classList.toggle('fuera', y > antes && y > 200);
+  b.classList.toggle('sobre', y > innerHeight * .6); document.documentElement.classList.toggle('bajando', y > 90); b.classList.toggle('fuera', y > antes && y > 200);
   if (Math.abs(y - antes) > 4) antes = y;
 }, { passive: true });
 
@@ -76,7 +83,7 @@ const mirar = new IntersectionObserver((es) => es.forEach((e) => { if (e.isInter
 $$('.paso, .huincha, .ajustado').forEach((e) => mirar.observe(e));
 
 /* Escena 3D */
-const movil = () => innerWidth <= 900;
+const vertical = matchMedia('(max-width:900px) and (orientation:portrait),(max-width:600px)'), movil = () => vertical.matches;
 const BASE = { armado: 1, manga: 1, mesa: 1, camisa: 1, corbata: 1, botones: 1, tiza: 1, hilvan: 0, huincha: 0, x: .17, y: -.1, escala: 1.15, giro: 0 };
 const SIN = { armado: 0, manga: 0, mesa: 0, corbata: 0, botones: 0, tiza: 0 };
 const ESCRITORIO = {
@@ -91,7 +98,7 @@ const ESCRITORIO = {
 const TELEFONO = {
   inicio: { x: 0, y: -.2, escala: .86 },
   medidas: { ...SIN, huincha: 1, giro: -.1, x: 0, y: .05, escala: .86 },
-  tizado: { ...SIN, camisa: 0, mesa: 1, tiza: 1, x: 0, y: .143, escala: .47 },
+  tizado: { ...SIN, camisa: 0, mesa: 1, tiza: 1, x: 0, y: .11, escala: .46 },
   pruebas: { manga: 0, corbata: 0, botones: 0, hilvan: 1, giro: .12, x: 0, y: .05, escala: .84 },
   ficha: { giro: -.1, x: 0, y: .05, escala: .84 },
   telas: { x: 0, y: .15, escala: .66, giro: 0 },
@@ -107,14 +114,20 @@ function clave(i) {
   if (n === 'inicio' && forma < 1.6) r.x = 0;
   return r;
 }
+function mezclar(i, k) { const a = clave(i), b = clave(i + 1), r = {}; for (const n in a) r[n] = a[n] + (b[n] - a[n]) * k; return r; }
+function metaMovil() { // el traje cambia justo cuando el texto de abajo pasa a la sección siguiente
+  const H = innerHeight, s = scrollY - $('#taller').offsetTop + H;
+  for (let i = 0; i < partes.length - 1; i++) { const m = partes[i + 1].offsetTop + H * (i ? .1 : .42), f = (s - m) / (H * .6) + .5; if (f < 1) return f <= 0 ? clave(i) : mezclar(i, quieto ? Math.round(f) : suave(0, 1, f)); }
+  return clave(partes.length - 1);
+}
 function meta() { // mezcla los estados de las dos secciones que se ven
+  if (movil()) return metaMovil();
   const c = scrollY + innerHeight / 2 - $('#taller').offsetTop; let i = 0;
-  const medio = (k) => partes[k].offsetTop + (movil() && partes[k].dataset.paso !== 'inicio' ? partes[k].offsetHeight - innerHeight / 2 : partes[k].offsetHeight / 2);
+  const medio = (k) => partes[k].offsetTop + partes[k].offsetHeight / 2;
   while (i < partes.length - 1 && medio(i + 1) < c) i++;
   if (i === partes.length - 1 || c < medio(0)) return clave(i);
-  const f = lim((c - medio(i)) / (medio(i + 1) - medio(i))), k = quieto ? Math.round(f) : suave(.14, .86, f), a = clave(i), b = clave(i + 1), r = {};
-  for (const n in a) r[n] = a[n] + (b[n] - a[n]) * k;
-  return r;
+  const f = lim((c - medio(i)) / (medio(i + 1) - medio(i))), k = quieto ? Math.round(f) : suave(.14, .86, f);
+  return mezclar(i, k);
 }
 
 async function escena() {
@@ -122,7 +135,8 @@ async function escena() {
   if (!prueba.getContext('webgl2')) throw new Error('sin WebGL2');
   const { crearTraje } = await import('./traje.js');
   await document.fonts.load('600 46px "Mona Sans"');
-  traje = crearTraje($('#lienzo'), { movil: movil() });
+  const enCelular = movil();
+  traje = await crearTraje($('#lienzo'), { movil: enCelular, liviano: enCelular || Math.min(innerWidth, innerHeight) <= 500 });
   vestir();
   const est = traje.est, raton = { x: 0, y: 0, gx: 0 };
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { raton.x = e.clientX / innerWidth * 2 - 1; raton.y = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
@@ -160,16 +174,17 @@ async function escena() {
   }
   const PUNTOS = [[.62, -.95], [.12, -3.4], [2.52, -6.5, 1.1]];
   function marcar() {
-    const s = partes[partes.length - 1], r = s.getBoundingClientRect(), ver = Math.abs(r.top) < innerHeight * .3 && est.armado < .1;
+    const s = partes[partes.length - 1], r = s.getBoundingClientRect(), ver = (movil() ? r.top < innerHeight * .5 && r.bottom > innerHeight * .85 : Math.abs(r.top) < innerHeight * .3) && est.armado < .1;
     etiquetas.classList.toggle('ver', ver); if (!ver) return;
     const lejos = movil() ? 26 : 56;
     lis.forEach((li, i) => { const [x, y] = traje.punto(...PUNTOS[i]); li.style.transform = `translate(${Math.min(x + lejos, innerWidth - li.offsetWidth - 8)}px, ${y - r.top - 18}px)`; });
   }
-  let ancho = innerWidth;
-  addEventListener('resize', () => { traje.medir(); sucio = true; if ((ancho <= 900) !== movil()) location.reload(); ancho = innerWidth; });
+  const lienzo = $('#lienzo'); let talla = '';
+  addEventListener('resize', () => { const t = lienzo.clientWidth + 'x' + lienzo.clientHeight; if (t !== talla) { talla = t; traje.medir(); sucio = true; } if (movil() !== enCelular) location.reload(); });
   requestAnimationFrame(cuadro);
 }
-addEventListener('resize', () => { ajustarLetrero(); ajustarLineas(); });
+let ancho = innerWidth; // al bajar, la barra del navegador del celular cambia el alto: eso no obliga a medir de nuevo
+addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; ajustarLetrero(); ajustarLineas(); });
 vestir();
 escena().catch((e) => { console.warn(e.message); document.documentElement.classList.add('sin3d'); });
 

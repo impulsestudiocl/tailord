@@ -10,9 +10,11 @@ export const TELAS = {
   s140: { tejido: 'raso', rough: .6, brillo: .9 },
 };
 
-export function crearTraje(lienzo, { movil = false } = {}) {
+/* Se arma por partes, cediendo el paso entre una y otra, para no congelar la página en teléfonos lentos. */
+const pausa = () => new Promise((r) => setTimeout(r));
+export async function crearTraje(lienzo, { movil = false, liviano = movil } = {}) {
   const R = new T.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  R.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2));
+  R.setPixelRatio(Math.min(devicePixelRatio, liviano ? 1.75 : 2));
   R.toneMapping = T.NeutralToneMapping; R.toneMappingExposure = 1.05;
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 1, 80);
@@ -27,7 +29,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   }
   const sol = new T.DirectionalLight(0xfff6ea, 3.7);
   sol.position.set(-7, 6, 11); sol.target.position.set(0, -3.5, 0); sol.castShadow = true;
-  sol.shadow.mapSize.setScalar(movil ? 1024 : 2048);
+  sol.shadow.mapSize.setScalar(liviano ? 1024 : 2048);
   Object.assign(sol.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 2, far: 34 });
   sol.shadow.bias = -.0004; sol.shadow.normalBias = .018; sol.shadow.radius = 1.6;
   esc.add(sol, sol.target);
@@ -71,6 +73,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const cacheTejido = {}, aniso = Math.min(8, R.capabilities.getMaxAnisotropy());
   const tex = (n) => cacheTejido[n] ||= tejido(n, aniso);
   const algodon = tex('liso'); camisa.map = algodon.map; camisa.normalMap = algodon.normalMap; camisa.normalScale.set(.12, .12);
+  await pausa();
   const sarga = tex('sarga'); for (const m of [seda, panuelo, chalecoM]) { m.map = sarga.map; m.normalMap = sarga.normalMap; m.normalScale.set(.3, .3); }
 
   /* Piezas. mesa: [x, y, giro] donde descansa el molde; orden: turno al armarse */
@@ -112,6 +115,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const hilo = (x, y0, y1) => [[[x, y0], [x, y1]], [[x - .12, y0 - .2], [x, y0], [x + .12, y0 - .2]], [[x - .12, y1 + .2], [x, y1], [x + .12, y1 + .2]]];
   const equis = (x, y, l = .11) => [[[x - l, y - l], [x + l, y + l]], [[x - l, y + l], [x + l, y - l]]];
 
+  await pausa();
   // Delanteros
   const D = parche(
     [[.72, -.1], [1.5, -.34], [2.12, -.55]],
@@ -128,6 +132,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const izq = pieza(sobreCuerpo(D, 36, 72, { alto: (x, y) => .055 + pliegue(x + 1, y) * .7, plana: mesaD }), pano, 0, { espejo: true });
   marcar(der, mesaD, marcasD); marcar(izq, mesaD, marcasD);
 
+  await pausa();
   // Solapas: muesca, punta y chal
   const quiebre = [[.6, -.74], [.44, -1.6], [.2, -2.75], [-.08, -3.95], [-.17, -4.42]];
   const escote = [[.6, -.74], [1.12, -1.02]];
@@ -146,6 +151,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
     solapas[n] = [pieza(g, mat, .52), pieza(g2, mat, .46, { espejo: true })];
   }
 
+  await pausa();
   // Cuello de la chaqueta: rodea el cuello y cae sobre los hombros
   const cuelloGeo = (n) => {
     const fin = 2.35, punta = curva({ muesca: [[.6, -.74], [1.12, -1.02], [1.47, -.8]], punta: [[.6, -.74], [1.12, -1.02], [1.42, -.84]], chal: [[.7, -.26], [.95, -.36], [1.2, -.48]] }[n], 14, true);
@@ -161,6 +167,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   };
   const cuello = pieza(cuelloGeo('muesca'), solapa, .6);
 
+  await pausa();
   // Mangas
   const eje = curva([[1.9, -.5, .02], [2.2, -1.4, 0], [2.42, -2.8, .02], [2.52, -4.4, .22], [2.44, -6.55, .72]], 72);
   const tubo = (k, plana, y1 = 1) => malla(40, 72, (u, v) => {
@@ -182,6 +189,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const deCamisa = { canal: 'camisa' }, deCamisaI = { canal: 'camisa', espejo: true };
   pieza(puno, camisa, .34, deCamisa); pieza(puno, camisa, .32, deCamisaI);
   const mangaC = tubo(.84, (u, v) => [2.4 + u, -16 - v * 6, 0], .98); pieza(mangaC, camisa, .3, deCamisa); pieza(mangaC, camisa, .28, deCamisaI);
+  await pausa();
   // Espalda: molde propio en la mesa, fondo oscuro del escote una vez puesta
   const esp = parche([[-1.5, -.62], [-.5, -.3], [0, -.42], [.5, -.3], [1.5, -.62]], [[-1.7, -7.1], [1.7, -7.1]], [[-1.5, -.62], [-1.55, -2.4], [-1.45, -4.3], [-1.7, -7.1]], [[1.5, -.62], [1.55, -2.4], [1.45, -4.3], [1.7, -7.1]], 30, 40);
   const forro = pano.clone(); conCostura(forro);
@@ -189,6 +197,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const mEsp = pieza(malla(30, 40, (u, v) => { const [x, y] = esp(u, v); return [x, y, -.55]; }, (u, v) => { const [x, y] = esp(u, v); return [x * .62, y + M.esp, 0]; }), forro, 0, { vuelo: .3 });
   marcar(mEsp, (x, y) => [x, y + M.esp, 0], [...hilo(0, -1.3, -6.2), [[-.5, -4.3], [.5, -4.3]]]);
 
+  await pausa();
   // Bolsillos, tapas y pañuelo
   const plano = (pts, off, nu, nv, plana) => sobreCuerpo(parche(...pts, nu, nv), nu, nv, { alto: () => off, caida: .03, plana });
   const tapa = plano([[[.78, -5.32], [1.72, -5.18]], [[.8, -5.82], [1.3, -5.78], [1.76, -5.66]], [[.78, -5.32], [.8, -5.82]], [[1.72, -5.18], [1.76, -5.66]]], .17, 18, 8, enMesa(...M.tapa, 0, 1.25, -5.5));
@@ -204,6 +213,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   }, (u, v) => [cx + (u - .5) * .4, -17 - v * .6, 0]);
   for (const [cx, sube, medio, inc, capa] of [[1.67, .37, .18, .05, 0], [1.33, .42, .22, -.02, 1], [1.545, .5, .22, .025, 2]]) petalos.push(pieza(petalo(cx, sube, medio, inc, capa), panuelo, .78, { canal: 'corbata' }));
 
+  await pausa();
   // Camisa: pechera, tapeta, pie de cuello y puntas
   const sisa = (l) => [[2.02, -.53], [1.9, -1.2], [1.88, -1.8], [2, -2.45], [1.88, -3.4], [1.8, -4.3], [1.88, -5.3], [1.9, -5.7]].map(([x, y]) => [x * l, y]);
   const pech = parche([[-2.02, -.53], [-1.4, -.33], [-.8, -.16], [0, -.27], [.8, -.16], [1.4, -.33], [2.02, -.53]], [[-1.9, -5.7], [1.9, -5.7]], sisa(-1), sisa(1), 56, 60);
@@ -222,6 +232,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   }, (u, v) => [.1 + u * 1.7, 10.8 - v * .62 - (1 - u) * v * .35, 0]);
   pieza(hoja, camisa, .36, deCamisa); pieza(hoja, camisa, .34, deCamisaI);
 
+  await pausa();
   // Pantalón y cinturón: sostienen la figura por abajo
   const pierna = (l) => malla(28, 50, (u, v) => {
     const a = Math.PI * (1 - u), y = mez(-5.62, -15, v), sep = paso(-8.4, -9.6, y), cx = l * (.98 + .1 * sep), rx = mez(1.02, .72, paso(.25, 1, v)) - .02 * sep, raya = .06 * Math.pow(Math.max(0, Math.sin(a)), 40);
@@ -235,6 +246,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const hebilla = new T.Mesh(new T.TorusGeometry(.17, .028, 10, 4, Math.PI * 2), metal); hebilla.rotation.z = Math.PI / 4; hebilla.position.set(0, -5.655, cuerpo(0, -5.6) + .1); hebilla.castShadow = true; hebilla.scale.set(1.25, 1.25, 1); traje.add(hebilla);
   const nacar = new T.MeshPhysicalMaterial({ color: 0xe9e6dc, roughness: .25, clearcoat: 1 });
 
+  await pausa();
   // Corbata, humita y plastrón
   const nudo = (w0, w1, h, y0, prof) => malla(20, 14, (u, v) => { const s = u * 2 - 1, w = mez(w0, w1, Math.pow(v, .8)), y = y0 - v * h - .05 * (1 - s * s); return [s * w, y, cuerpo(0, -.35) - .02 + prof * Math.pow(1 - Math.pow(Math.abs(s), 2.8), 1 / 2.8) - .06 * Math.pow(v * 2 - 1, 4) - .022 * Math.exp(-Math.pow((v - .25 - s * .4) / .06, 2))]; }, (u, v) => [(u - .5) * .6, 11 - v * .5, 0]);
   const pala = (w0, w1, y0, y1, hoyo) => malla(20, 50, (u, v) => {
@@ -258,6 +270,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   }, (u, v) => [(u - .5) * .9, 11 - v * 3.2, 0]), seda, .4, { padre: cuellos.plastron, canal: 'corbata' });
   const perla = new T.Mesh(new T.SphereGeometry(.07, 20, 14), new T.MeshPhysicalMaterial({ color: 0xf3efe4, roughness: .15, clearcoat: 1 })); perla.position.set(0, -.95, cuerpo(0, -.95) + .17); perla.castShadow = true; cuellos.plastron.add(perla);
 
+  await pausa();
   // Chaleco: siempre acompaña al plastrón
   const chaleco = new T.Group(); traje.add(chaleco); chaleco.visible = false;
   const med = parche([[.8, -.42], [1.4, -.55]], [[-.05, -5.95], [.5, -6.3], [1.62, -5.95]], [[.8, -.42], [.6, -1.3], [.3, -2.4], [.02, -2.95], [-.05, -3.4], [-.05, -5], [-.05, -5.95]], [[1.4, -.55], [1.55, -2.4], [1.55, -4.3], [1.62, -5.95]], 24, 60);
@@ -268,6 +281,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   // Gancho, solo para las prendas colgadas de la sección de novios
   const gancho = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[0, -.6, .1], [0, .9, .1], [0, 1.3, .1], [.18, 1.52, .1], [.42, 1.8, .1], [.4, 2.16, .1], [.08, 2.36, .1], [-.26, 2.22, .1], [-.36, 1.92, .1]].map((q) => new T.Vector3(...q))), 80, .05, 12), new T.MeshPhysicalMaterial({ color: 0xe6e8ea, metalness: 1, roughness: .22 })); gancho.visible = false; traje.add(gancho);
 
+  await pausa();
   // Botones
   const perfil = [[0, .035], [.09, .03], [.12, .05], [.165, .045], [.18, .02], [.175, 0]].map(([a, b]) => new T.Vector2(a, b));
   const bg = new T.LatheGeometry(perfil, 28); bg.rotateX(Math.PI / 2);
@@ -280,6 +294,7 @@ export function crearTraje(lienzo, { movil = false } = {}) {
   const hoyo = new T.CircleGeometry(.026, 10), negro = new T.MeshBasicMaterial({ color: 0x0c0806 });
   for (const b of botones) if (!b.userData.nacar) for (const [x, y] of [[-.05, -.05], [.05, -.05], [-.05, .05], [.05, .05]]) { const h = new T.Mesh(hoyo, negro); h.position.set(x, y, .046); b.add(h); }
 
+  await pausa();
   // Huincha de medir: rodea el pecho y deja una punta colgando
   const cinta = document.createElement('canvas'); cinta.width = 2048; cinta.height = 128;
   {

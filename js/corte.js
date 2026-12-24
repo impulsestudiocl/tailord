@@ -42,11 +42,11 @@ export function curva(p, n, recta) {
 function alBorde(b, x, y) { // distancia a una línea quebrada, tramo más cercano y posición en él
   let m = 1e9, k = 1, r = 0;
   for (let i = 1; i < b.length; i++) {
-    const [ax, ay] = b[i - 1], dx = b[i][0] - ax, dy = b[i][1] - ay, q = dx * dx + dy * dy;
-    const t = q ? lim(((x - ax) * dx + (y - ay) * dy) / q) : 0, d = Math.hypot(x - ax - t * dx, y - ay - t * dy);
+    const A = b[i - 1], B = b[i], ax = A[0], ay = A[1], dx = B[0] - ax, dy = B[1] - ay, q = dx * dx + dy * dy;
+    let t = q ? ((x - ax) * dx + (y - ay) * dy) / q : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const u = x - ax - t * dx, v = y - ay - t * dy, d = u * u + v * v;
     if (d < m) { m = d; k = i; r = t; }
   }
-  return [m, k, r];
+  return [Math.sqrt(m), k, r];
 }
 
 /* Malla nu x nv a partir de posiciones puesta/plana. Calcula distancia al borde (tiza, costura) y largo del contorno. */

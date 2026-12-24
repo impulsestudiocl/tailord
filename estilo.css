@@ -75,7 +75,7 @@ legend{font-weight:650;padding:0;margin-bottom:.5rem}
 .opciones label:hover span{box-shadow:inset 0 0 0 2px var(--tinta)}
 .opciones input:checked+span{background:var(--tinta);color:#fff;box-shadow:none}
 .panel input:focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
-.opciones i{font-style:normal}.angosto{display:none}
+.fichas{display:none}
 .retazos{display:flex;flex-wrap:wrap;gap:.7rem}
 .retazos label{position:relative;cursor:pointer}
 .retazos span{display:block;width:3.25rem;height:3.25rem;background:var(--c);transition:transform .4s var(--curva);clip-path:var(--zig)}
@@ -151,34 +151,43 @@ iframe{border:0;width:100%;height:100%;min-height:26rem;background:#dfe3e6}
 footer{position:relative;z-index:2;background:var(--tinta);color:#fff;padding:1.4rem var(--margen) 1.8rem;border-top:1px solid rgb(255 255 255/.18)}
 footer p{max-width:none;font-size:.8125rem;opacity:.86}
 
-@media (max-width:900px){
+@media (max-width:900px) and (orientation:portrait),(max-width:600px){
   .barra nav{display:none}
   .barra{height:3.6rem;margin-bottom:-3.6rem}
-  .aviso{font-size:.75rem;line-height:1.35}
-  .hero{min-height:calc(100svh - 2.9rem)!important;grid-template-columns:1fr;align-content:space-between;gap:0;padding-top:0!important;padding-bottom:1.25rem!important}
+  .barra.fuera{transform:none}
+  .aviso{font-size:.8125rem;line-height:1.35}
+  .enlace{display:inline-flex;align-items:center;min-height:2.75rem}
+  .hero{min-height:calc(100svh - 2.1rem)!important;grid-template-columns:1fr;align-content:space-between;gap:0;padding-top:0!important;padding-bottom:1.25rem!important}
   .hero h1{font-size:clamp(1.7rem,7.4vw,2.1rem);margin-top:calc(4.6rem + 24vw)}
   .letrero{top:4.4rem}
   .hero-lado{justify-items:stretch;gap:0}
   .hero-lado p{display:none}
   .hero-lado .boton{justify-content:center}
-  .paso{align-items:flex-end;padding:0!important}
-  .paso>div{width:100%;padding:1.4rem var(--margen) 2.2rem;background:var(--fondo);gap:.6rem}
-  .paso h2{font-size:clamp(2.7rem,13.5vw,3.6rem)}
-  .paso p{font-size:1.0625rem;max-width:34em}
-  .telas{align-items:flex-end;padding:0!important}
-  .panel{width:100%;background:var(--fondo);padding:.9rem var(--margen) 1.1rem;gap:.55rem}
-  .panel h2{font-size:1.75rem;margin:0 0 .15rem}
-  .panel fieldset{margin-inline:calc(var(--margen)*-1)}
+  .hero-lado{transition:opacity .25s,visibility .25s}.bajando .hero-lado{opacity:0;visibility:hidden}
+  /* El texto queda fijo abajo y cada sección lo descubre al pasar: nunca cruza por encima del traje */
+  .paso,.telas{padding:0!important;clip-path:inset(0)}
+  .paso>div,.panel{position:fixed;left:0;right:0;bottom:0;width:auto;padding:1.2rem var(--margen) calc(1.4rem + env(safe-area-inset-bottom));background:var(--fondo)}
+  .paso>div{gap:.45rem}
+  .paso h2{font-size:clamp(2.6rem,12.5vw,3.4rem)}
+  .paso p{font-size:1.125rem;max-width:34em;min-height:3em}
+  .telas{min-height:170svh!important;touch-action:pan-y}
+  .panel{gap:.7rem;padding-top:.9rem}
+  .panel h2{font-size:1.75rem;margin:0}
   .panel legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .ancho{display:none}.angosto{display:inline}
-  .opciones{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px var(--margen)}
-  .opciones span{white-space:nowrap;min-height:2.75rem}
-  .retazos{padding:.35rem var(--margen) .55rem;justify-content:space-between}
-  .retazos span{width:2.75rem;height:2.75rem}
+  /* Una parte a la vez: todas ocupan la misma celda para que el panel no cambie de alto */
+  .fichas{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid color-mix(in srgb,var(--tinta) 22%,transparent)}
+  .fichas button{min-height:2.75rem;margin-bottom:-2px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:inherit;font:600 1.0625rem/1 "Mona Sans",sans-serif}
+  .fichas button[aria-selected=true]{border-color:var(--tinta);font-weight:750}
+  .fichas{grid-row:2}.pedido{grid-row:4}.panel .acciones{grid-row:5}
+  .panel fieldset{grid-row:3;grid-column:1;visibility:hidden;align-self:center}
+  .panel[data-ver=tela] #parte-tela,.panel[data-ver=color] #parte-color,.panel[data-ver=solapa] #parte-solapa,.panel[data-ver=cuello] #parte-cuello{visibility:visible}
+  .opciones span{white-space:nowrap;padding:0 .8rem}
+  .retazos{flex-wrap:nowrap;gap:.3rem;justify-content:space-between;padding:.3rem .3rem .5rem}
+  .retazos span{width:min(2.9rem,12.5vw);height:min(2.9rem,12.5vw)}
   .pedido{font-size:1.0625rem;margin:0;min-height:2.6em}
-  .panel .acciones{gap:.6rem}
+  .panel .acciones{gap:.5rem}
   .panel .boton{width:100%;justify-content:center}
-  .panel small{font-size:.8125rem}
+  .panel small{flex-basis:100%}
   .etiquetas li::before{width:1.4rem}.etiquetas li::after{right:calc(100% + 1.3rem)}
   .novios-texto{grid-template-columns:1fr}
   .etiqueta{right:-.5rem}
@@ -187,7 +196,20 @@ footer p{max-width:none;font-size:.8125rem;opacity:.86}
   .huincha b{transform:translateX(-85%)}
   .visita{grid-template-columns:1fr}
   .visita iframe{min-height:22rem}
+  table{width:100%}th,td{padding:.55rem 0;border-bottom:1px solid rgb(255 255 255/.2)}td{text-align:right}
+  .visita .acciones{width:100%}.visita .boton{width:100%;justify-content:center}
+  footer p{font-size:.875rem}
 }
+/* Celular bajo: se ve el traje antes que la descripción, que sigue disponible para lectores de pantalla */
+@media (max-width:600px) and (max-height:740px){
+  .panel{gap:.5rem;padding:.5rem var(--margen) calc(.9rem + env(safe-area-inset-bottom))}
+  .panel h2,.pedido{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+  .opciones{gap:.4rem}.opciones span{min-height:2.6rem;font-size:.9375rem;padding:0 .7rem}
+  .panel .boton{min-height:2.9rem}.panel small{font-size:.8125rem}
+  .paso>div{padding:.8rem var(--margen) 1rem}
+}
+/* Celular de lado */
+@media (max-height:500px) and (orientation:landscape) and (min-width:601px){.hero h1{font-size:1.45rem}.hero-lado p{display:none}.panel{width:min(100%,24rem);gap:.7rem}.panel h2{font-size:1.75rem}.opciones span{min-height:2.75rem;padding:0 .85rem}.retazos span{width:2.75rem;height:2.75rem}}
 @media (min-width:901px) and (max-width:1200px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,13.5rem)}.barra nav{gap:1rem}}
 @media (max-height:760px) and (min-width:901px){
   .panel{gap:.8rem}.panel h2{font-size:2.4rem}.pedido{font-size:1.125rem;margin:0}.retazos span{width:2.7rem;height:2.7rem}

@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Sastrería Tailord, trajes a medida en Santiago Centro</title>
 <meta name="description" content="Propuesta de rediseño para Sastrería Tailord: trajes, camisas y accesorios a medida en Alameda 949, Santiago Centro.">
@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="salto" href="#telas">Ir a las telas</a>
-<p class="aviso">Propuesta de rediseño de Impulse Studio. El sitio oficial es <a href="http://tailord.cl/">tailord.cl</a>.</p>
+<p class="aviso">Propuesta de Impulse Studio. Sitio oficial: <a href="http://tailord.cl/">tailord.cl</a>.</p>
 
 <header class="barra" id="barra">
   <a class="marca" href="#inicio">Sastrería Tailord</a>
@@ -47,21 +47,22 @@
     <section class="paso" data-paso="ficha"><div><h2 class="medida">Su ficha</h2><p>Guardamos sus medidas. El próximo traje lo puede pedir por teléfono.</p></div></section>
 
     <section class="telas" id="telas" data-paso="telas">
-      <form class="panel" id="armar">
+      <form class="panel" id="armar" data-ver="tela">
         <h2>Arme su traje</h2>
-        <fieldset><legend>Tela</legend><div class="opciones">
+        <div class="fichas" role="tablist" aria-label="Qué parte elegir"><button type="button" role="tab" id="ficha-tela" aria-controls="parte-tela" aria-selected="true">Tela</button><button type="button" role="tab" id="ficha-color" aria-controls="parte-color" aria-selected="false">Color</button><button type="button" role="tab" id="ficha-solapa" aria-controls="parte-solapa" aria-selected="false">Solapa</button><button type="button" role="tab" id="ficha-cuello" aria-controls="parte-cuello" aria-selected="false">Cuello</button></div>
+        <fieldset id="parte-tela"><legend>Tela</legend><div class="opciones">
           <label><input type="radio" name="tela" value="rayon"><span>Poliéster rayón</span></label>
           <label><input type="radio" name="tela" value="lana" checked><span>Lana poliéster</span></label>
           <label><input type="radio" name="tela" value="s100"><span>Lana S-100</span></label>
-          <label><input type="radio" name="tela" value="s140"><span>Lana S-140 con seda o satín</span></label>
+          <label><input type="radio" name="tela" value="s140"><span>S-140, seda o satín</span></label>
         </div></fieldset>
-        <fieldset><legend>Color</legend><div class="retazos" id="colores"></div></fieldset>
-        <fieldset><legend>Solapa</legend><div class="opciones">
-          <label><input type="radio" name="solapa" value="muesca" checked><span><i class="ancho">De muesca</i><i class="angosto">Solapa de muesca</i></span></label>
-          <label><input type="radio" name="solapa" value="punta"><span><i class="ancho">En punta</i><i class="angosto">Solapa en punta</i></span></label>
-          <label><input type="radio" name="solapa" value="chal"><span><i class="ancho">Chal</i><i class="angosto">Solapa chal</i></span></label>
+        <fieldset id="parte-color"><legend>Color</legend><div class="retazos" id="colores"></div></fieldset>
+        <fieldset id="parte-solapa"><legend>Solapa</legend><div class="opciones">
+          <label><input type="radio" name="solapa" value="muesca" checked><span>De muesca</span></label>
+          <label><input type="radio" name="solapa" value="punta"><span>En punta</span></label>
+          <label><input type="radio" name="solapa" value="chal"><span>Chal</span></label>
         </div></fieldset>
-        <fieldset><legend>Al cuello</legend><div class="opciones">
+        <fieldset id="parte-cuello"><legend>Al cuello</legend><div class="opciones">
           <label><input type="radio" name="cuello" value="corbata" checked><span>Corbata</span></label>
           <label><input type="radio" name="cuello" value="humita"><span>Humita</span></label>
           <label><input type="radio" name="cuello" value="plastron"><span>Plastrón</span></label>
