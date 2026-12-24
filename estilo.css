@@ -1,0 +1,123 @@
+@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --franela:#33435a;
+  --franela-honda:#263448;
+  --tiza:#f3f5f4;
+  --papel:#dbe4e8;
+  --oliva:#c3bf3c;
+  --tinta:#1f2a3a;
+  --margen:clamp(1.25rem,5vw,5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.6 Hanken,system-ui,sans-serif;color:var(--tinta);background:var(--tiza)}
+h1,h2{font-family:Besley,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+h3{font-size:1.125rem;font-weight:700;line-height:1.3}
+p{max-width:62ch;text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+ul,ol{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+.salto{position:absolute;left:-999px}
+.salto:focus{left:1rem;top:1rem;z-index:9;background:var(--tiza);color:var(--tinta);padding:.6rem 1rem}
+.aviso{max-width:none;padding:.5rem var(--margen);font-size:.875rem;background:var(--oliva);color:var(--tinta)}
+
+/* Mesa de corte: tela espigada con el tizado encima */
+.mesa{
+  color:var(--tiza);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0l8 8M0 4l4 4M4 0l4 4M8 8l8-8M8 4l4-4M12 8l4-4' stroke='%23fff' stroke-opacity='.06' fill='none'/%3E%3C/svg%3E"),
+    var(--franela);
+  min-height:calc(100svh - 2.4rem);display:flex;flex-direction:column;overflow:hidden
+}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:center;padding:1.4rem var(--margen)}
+.marca{font-family:Besley,Georgia,serif;font-weight:700;font-size:1.3rem;text-decoration:none}
+nav ul{display:flex;gap:1.75rem}
+nav li a{text-decoration:none;display:block;padding:.55rem 0}
+nav li a:hover{text-decoration:underline}
+.mesa-cuerpo{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,3vw,3rem);align-items:center;padding:1rem var(--margen) 3rem}
+h1{font-size:clamp(2.5rem,5.2vw,4.9rem);line-height:1.02}
+.mesa-texto p{margin:1.5rem 0 2rem;font-size:1.1875rem;max-width:44ch}
+.acciones{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center}
+.boton{display:inline-block;background:var(--oliva);color:var(--tinta);font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:3px}
+.boton:hover{background:#d3cf52}
+.boton.oscuro{background:var(--franela);color:var(--tiza)}
+.boton.oscuro:hover{background:var(--franela-honda)}
+.enlace{display:inline-block;padding:.6rem 0;font-weight:600}
+.tizado{width:100%;fill:none;stroke:var(--tiza);stroke-linecap:round;stroke-linejoin:round;transform:rotate(-3deg)}
+.tizado path{stroke-dasharray:1;stroke-dashoffset:0}
+.corte{stroke-width:4.5}
+.guia{stroke-width:2.4;opacity:.75}
+.marca-tiza{stroke:var(--oliva);stroke-width:4}
+@media (prefers-reduced-motion:no-preference){
+  .tizado path{animation:trazo 1.5s cubic-bezier(.5,0,.2,1) both}
+  .tizado .corte:nth-of-type(7){animation-delay:.35s}
+  .tizado .corte:nth-of-type(9){animation-delay:.6s}
+  .tizado .corte:nth-of-type(11){animation-delay:.8s}
+  .tizado .corte:nth-of-type(12){animation-delay:.95s}
+  .tizado .guia,.tizado .marca-tiza{animation-duration:.8s;animation-delay:1.6s}
+  @keyframes trazo{from{stroke-dashoffset:1.01}}
+}
+
+/* Prendas */
+.prendas{padding:clamp(4rem,9vw,8rem) var(--margen);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3rem,6vw,6rem) 2rem}
+.prendas p{margin-top:1rem}
+.trajes{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,5vw,5rem);align-items:center}
+.trajes img{width:100%;aspect-ratio:9/7;object-fit:cover;mix-blend-mode:multiply}
+.trajes h3{margin-top:2rem}
+.telas{margin-top:.5rem;border-top:2px solid var(--tinta)}
+.telas li{padding:.7rem 0;border-bottom:1px solid #b9c4cc}
+.camisas{grid-column:1/span 7;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;background:var(--papel);padding:clamp(1.5rem,3vw,2.5rem) 0 0 clamp(1.5rem,3vw,2.5rem)}
+.camisas>div{padding-bottom:2.5rem}
+.camisas img{mix-blend-mode:multiply}
+.accesorios{grid-column:9/-1;align-self:end;padding-bottom:2.5rem}
+
+/* Proceso, medido con la huincha */
+.proceso{background:var(--papel);padding:clamp(4rem,8vw,7rem) var(--margen)}
+.huincha{height:34px;margin:2.5rem calc(var(--margen)*-1) 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34'%3E%3Cpath d='M1 0v20' stroke='%231f2a3a' stroke-width='2'/%3E%3Cpath d='M12.5 0v10M24.5 0v10M36.5 0v10M48.5 0v10' stroke='%231f2a3a'/%3E%3C/svg%3E") #ecd04a;box-shadow:0 3px 0 rgb(31 42 58/.18)}
+.proceso ol{counter-reset:p;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin-top:2rem}
+.proceso li{counter-increment:p}
+.proceso li::before{content:counter(p);font:600 2.6rem/1 Besley,Georgia,serif;display:block;margin-bottom:.6rem}
+.proceso li p{margin-top:.35rem;max-width:30ch}
+
+/* Retazos con borde de tijera zigzag */
+.novios{padding:clamp(4rem,9vw,8rem) var(--margen);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.novios p{margin:1.25rem 0 2rem}
+.retazos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.retazos li:nth-child(even){margin-top:2.5rem}
+.retazos li:nth-child(1){rotate:-2deg}.retazos li:nth-child(2){rotate:1.5deg}.retazos li:nth-child(3){rotate:-1deg}.retazos li:nth-child(4){rotate:2deg}
+.retazos img{width:100%;aspect-ratio:3/4;object-fit:cover;--z:9px;
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x;
+  mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--z) 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--z) 51% repeat-x}
+
+.opiniones{background:var(--franela);color:var(--tiza);padding:clamp(4rem,8vw,6rem) var(--margen)}
+.opiniones>p{margin-top:1.25rem}
+.opiniones ul{margin:1.25rem 0 1.5rem;font:500 clamp(1.25rem,2.2vw,1.65rem)/1.35 Besley,Georgia,serif}
+.opiniones li{padding:.8rem 0;border-bottom:1px solid rgb(243 245 244/.25);max-width:44rem}
+
+.visita{display:grid;grid-template-columns:1fr 1fr}
+.visita>div{padding:clamp(3.5rem,8vw,7rem) var(--margen)}
+.visita address{font-style:normal;font-size:1.1875rem;margin:1.25rem 0 1rem}
+.estado{font-weight:700}
+.visita table{border-collapse:collapse;margin:1rem 0 2rem;width:min(100%,26rem)}
+.visita caption{text-align:left;font-weight:700;padding-bottom:.4rem}
+.visita th,.visita td{text-align:left;font-weight:400;padding:.6rem 0;border-top:1px solid #b9c4cc}
+.visita td{text-align:right;font-variant-numeric:tabular-nums}
+.visita iframe{border:0;width:100%;height:100%;min-height:24rem;background:var(--papel)}
+footer{background:var(--franela-honda);color:var(--papel);padding:2rem var(--margen);font-size:.875rem}
+
+@media (max-width:860px){
+  .mesa{min-height:0}
+  nav{padding-block:.9rem}
+  nav ul{gap:1.1rem;font-size:.9375rem;width:100%;justify-content:space-between}
+  .mesa-cuerpo{grid-template-columns:minmax(0,1fr);padding-top:1.25rem}
+  .mesa-texto p{font-size:1.0625rem}
+  .trajes,.novios,.visita{grid-template-columns:minmax(0,1fr)}
+  .camisas,.accesorios{grid-column:1/-1}
+  .camisas{padding-left:1.25rem}
+  .proceso ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .retazos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
