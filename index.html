@@ -6,126 +6,115 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Sastrería Tailord, trajes a medida en Santiago Centro</title>
 <meta name="description" content="Propuesta de rediseño para Sastrería Tailord: trajes, camisas y accesorios a medida en Alameda 949, Santiago Centro.">
-<meta name="theme-color" content="#33435a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2333435a'/%3E%3Cpath d='M8 9h16M16 9v15' stroke='%23c3bf3c' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#c3bf3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c3bf3c'/%3E%3Cpath d='M4 4h9l3 11 3-11h9v24H4z' fill='%23263449'/%3E%3Cpath d='M13 4h6l-3 11z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/three.module.min.js">
+<link rel="modulepreload" href="js/three.core.min.js">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<a class="salto" href="#contenido">Ir al contenido</a>
+<a class="salto" href="#telas">Ir a las telas</a>
 <p class="aviso">Propuesta de rediseño de Impulse Studio. El sitio oficial es <a href="http://tailord.cl/">tailord.cl</a>.</p>
 
-<header class="mesa">
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio">Sastrería Tailord</a>
   <nav aria-label="Principal">
-    <a class="marca" href="#inicio">Sastrería Tailord</a>
-    <ul>
-      <li><a href="#prendas">Prendas</a></li>
-      <li><a href="#proceso">Cómo se hace</a></li>
-      <li><a href="#novios">Novios</a></li>
-      <li><a href="#visita">Visítenos</a></li>
-    </ul>
+    <a href="#medidas">Cómo se hace</a>
+    <a href="#telas">Arme su traje</a>
+    <a href="#novios">Novios</a>
+    <a href="#visita">Visítenos</a>
   </nav>
-
-  <div class="mesa-cuerpo" id="inicio">
-    <div class="mesa-texto">
-      <h1>Su traje empieza con una línea de tiza</h1>
-      <p>Cortamos cada pieza sobre un tizado hecho a mano, sin patrón tipo. Trajes, camisas y accesorios a medida en pleno Santiago Centro.</p>
-      <div class="acciones">
-        <a class="boton" href="tel:+56990691385">Llamar al 9 9069 1385</a>
-        <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Sastreria+Tailord+%26+ExE+Santiago" target="_blank" rel="noopener">Cómo llegar</a>
-      </div>
-    </div>
-
-    <svg class="tizado" viewBox="0 0 940 640" role="img" aria-label="Piezas de una chaqueta dibujadas con tiza sobre la tela: delantero, espalda, mangas y cuello">
-      <defs>
-        <filter id="tiza" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="r"/>
-          <feDisplacementMap in="SourceGraphic" in2="r" scale="3.2" result="d"/>
-          <feColorMatrix in="r" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 2.35" result="m"/>
-          <feComposite in="d" in2="m" operator="in"/>
-        </filter>
-      </defs>
-      <g filter="url(#tiza)">
-        <!-- delantero -->
-        <path pathLength="1" class="corte" d="M128 52 L232 84 C216 132 214 178 262 216 C250 318 252 430 272 574 C206 592 134 594 92 580 C62 568 52 540 52 500 L52 318 L22 196 L70 150 L52 128 Z"/>
-        <path pathLength="1" class="guia" d="M128 52 L52 318"/>
-        <path pathLength="1" class="guia" d="M150 420 L246 408 M150 432 L246 420 M150 420 L150 432 M246 408 L246 420"/>
-        <path pathLength="1" class="guia" d="M142 208 L202 198 L204 212 L144 222 Z"/>
-        <path pathLength="1" class="guia" d="M186 250 C180 300 182 350 190 404"/>
-        <path pathLength="1" class="marca-tiza" d="M66 330 l14 14 M80 330 l-14 14 M66 400 l14 14 M80 400 l-14 14 M66 470 l14 14 M80 470 l-14 14"/>
-        <!-- espalda -->
-        <path pathLength="1" class="corte" d="M366 58 C388 66 408 62 426 46 L520 84 C506 126 506 170 540 208 C524 320 528 430 544 572 L378 582 C384 470 356 300 366 58 Z"/>
-        <path pathLength="1" class="guia" d="M448 150 L448 500 M438 164 L448 146 L458 164 M438 486 L448 504 L458 486"/>
-        <!-- manga alta -->
-        <path pathLength="1" class="corte" d="M602 152 C632 40 724 26 764 142 C780 268 752 420 738 566 L638 554 C644 418 592 300 602 152 Z"/>
-        <path pathLength="1" class="guia" d="M684 170 L684 470 M674 184 L684 166 L694 184"/>
-        <!-- manga baja -->
-        <path pathLength="1" class="corte" d="M816 176 C846 206 878 204 912 166 C918 300 900 430 886 552 L808 544 C814 420 796 300 816 176 Z"/>
-        <!-- cuello -->
-        <path pathLength="1" class="corte" d="M786 60 C826 78 880 78 922 56 L914 104 C876 122 832 122 794 106 Z"/>
-      </g>
-    </svg>
-  </div>
+  <a class="boton chico" href="tel:+56990691385">9 9069 1385</a>
 </header>
 
-<main id="contenido">
-  <section class="prendas" id="prendas">
-    <article class="trajes">
-      <img src="img/trajes.webp" width="720" height="626" alt="Chaquetas azul grisáceo colgadas en una barra" loading="lazy">
-      <div>
-        <h2>Trajes a medida</h2>
-        <p>Confecciones únicas, como cada cliente. Usted elige la tela y nosotros cuidamos el equilibrio entre calidad, artesanía y precio.</p>
-        <h3>Telas para elegir</h3>
-        <ul class="telas">
-          <li>Poliéster rayón</li>
-          <li>Lana poliéster</li>
-          <li>Lana S-100</li>
-          <li>Lana S-140 con seda o satín</li>
-        </ul>
+<main>
+  <div class="taller" id="taller">
+    <div class="escena"><canvas id="lienzo" aria-hidden="true"></canvas></div>
+
+    <section class="hero" id="inicio" data-paso="inicio">
+      <p class="letrero" id="letrero" aria-hidden="true">Tailord</p>
+      <h1>Su traje empieza con una línea de tiza</h1>
+      <div class="hero-lado">
+        <p>Trajes, camisas y accesorios a medida en Santiago Centro.</p>
+        <a class="boton" href="#telas">Arme su traje</a>
       </div>
-    </article>
+    </section>
 
-    <article class="camisas">
-      <div>
-        <h2>Camisas</h2>
-        <p>En popelina, microseda o algodón. Usted decide el resto: puños, cuello y tapeta.</p>
-      </div>
-      <img src="img/camisa.webp" width="560" height="620" alt="Camisa blanca de cuello esmoquin con humita y chaqueta negra" loading="lazy">
-    </article>
+    <section class="paso" id="medidas" data-paso="medidas"><div><h2 class="medida">Medidas</h2><p>Le tomamos las medidas en la tienda y elegimos juntos tela y corte.</p></div></section>
+    <section class="paso" data-paso="tizado"><div><h2 class="medida">Tizado</h2><p>Dibujamos las piezas a mano, directo para usted, sin patrón tipo.</p></div></section>
+    <section class="paso" data-paso="pruebas"><div><h2 class="medida">Pruebas</h2><p>Se prueba el traje y ajustamos lo que haga falta antes de terminarlo.</p></div></section>
+    <section class="paso" data-paso="ficha"><div><h2 class="medida">Su ficha</h2><p>Guardamos sus medidas. El próximo traje lo puede pedir por teléfono.</p></div></section>
 
-    <article class="accesorios">
-      <h2>Accesorios</h2>
-      <p>Corbatas, humitas, plastrones, pañuelos jacquard, suspensores, colleras, cinturones y soquetes para terminar bien el conjunto.</p>
-    </article>
-  </section>
+    <section class="telas" id="telas" data-paso="telas">
+      <form class="panel" id="armar">
+        <h2>Arme su traje</h2>
+        <fieldset><legend>Tela</legend><div class="opciones">
+          <label><input type="radio" name="tela" value="rayon"><span>Poliéster rayón</span></label>
+          <label><input type="radio" name="tela" value="lana" checked><span>Lana poliéster</span></label>
+          <label><input type="radio" name="tela" value="s100"><span>Lana S-100</span></label>
+          <label><input type="radio" name="tela" value="s140"><span>Lana S-140 con seda o satín</span></label>
+        </div></fieldset>
+        <fieldset><legend>Color</legend><div class="retazos" id="colores"></div></fieldset>
+        <fieldset><legend>Solapa</legend><div class="opciones">
+          <label><input type="radio" name="solapa" value="muesca" checked><span><i class="ancho">De muesca</i><i class="angosto">Solapa de muesca</i></span></label>
+          <label><input type="radio" name="solapa" value="punta"><span><i class="ancho">En punta</i><i class="angosto">Solapa en punta</i></span></label>
+          <label><input type="radio" name="solapa" value="chal"><span><i class="ancho">Chal</i><i class="angosto">Solapa chal</i></span></label>
+        </div></fieldset>
+        <fieldset><legend>Al cuello</legend><div class="opciones">
+          <label><input type="radio" name="cuello" value="corbata" checked><span>Corbata</span></label>
+          <label><input type="radio" name="cuello" value="humita"><span>Humita</span></label>
+          <label><input type="radio" name="cuello" value="plastron"><span>Plastrón</span></label>
+        </div></fieldset>
+        <p class="pedido" id="pedido" aria-live="polite"></p>
+        <div class="acciones"><a class="boton" href="tel:+56990691385">Llamar y pedirlo</a><small>Colores y cortes de muestra. Las telas reales se eligen en la tienda.</small></div>
+      </form>
+    </section>
 
-  <section class="proceso" id="proceso">
-    <h2>Cómo se hace su traje</h2>
-    <div class="huincha" aria-hidden="true"></div>
-    <ol>
-      <li><h3>Medidas</h3><p>Le tomamos las medidas en la tienda y elegimos juntos tela y corte.</p></li>
-      <li><h3>Tizado</h3><p>Dibujamos las piezas a mano, directo para usted, sin patrón tipo.</p></li>
-      <li><h3>Pruebas</h3><p>Se prueba el traje y ajustamos lo que haga falta antes de terminarlo.</p></li>
-      <li><h3>Su ficha</h3><p>Guardamos sus medidas. El próximo traje lo puede pedir por teléfono.</p></li>
-    </ol>
+    <section class="paso camisas" data-paso="camisas">
+      <div><h2 class="medida">Camisas</h2><p>En popelina, microseda o algodón. Usted decide el resto: puños, cuello y tapeta.</p></div>
+      <ul class="etiquetas" id="etiquetas" aria-hidden="true"><li>Cuello</li><li>Tapeta</li><li>Puños</li></ul>
+    </section>
+  </div>
+
+  <section class="accesorios" id="accesorios">
+    <h2>Para terminar bien el conjunto</h2>
+    <p class="ajustado" id="ajustado"><span>Corbatas, humitas, </span><span>plastrones, colleras, </span><span>pañuelos jacquard, </span><span>suspensores, soquetes </span><span>y cinturones</span></p>
   </section>
 
   <section class="novios" id="novios">
     <div class="novios-texto">
       <h2>Para el día del matrimonio</h2>
-      <p>Trajes de novio en tres valores distintos, con chaleco, plastrón y pañuelo combinados a su gusto. Estos son detalles de trajes hechos en la sastrería.</p>
-      <a class="boton oscuro" href="tel:+56990691385">Pedir hora por teléfono</a>
+      <p>Trajes de novio en tres valores distintos, con chaleco, plastrón y pañuelo combinados a su gusto. Cada etiqueta muestra la foto de un traje hecho en la sastrería.</p>
+      <a class="boton" href="tel:+56990691385">Pedir hora por teléfono</a>
     </div>
-    <ul class="retazos">
-      <li><img src="img/r1.webp" width="300" height="400" alt="Chaleco dorado con plastrón verde oliva" loading="lazy"></li>
-      <li><img src="img/r2.webp" width="300" height="400" alt="Chaqueta oscura con corbata y pañuelo rojos" loading="lazy"></li>
-      <li><img src="img/r3.webp" width="300" height="400" alt="Frac negro con solapas de satín" loading="lazy"></li>
-      <li><img src="img/r4.webp" width="300" height="400" alt="Chaqueta gris con pañuelo rosado a cuadros" loading="lazy"></li>
-    </ul>
+    <div class="perchero" id="perchero" tabindex="0" role="region" aria-label="Combinaciones para novios, se desplaza hacia el lado">
+      <ul>
+        <li><img class="prenda" src="img/novio1.webp" width="760" height="1220" alt="" loading="lazy" draggable="false">
+          <button class="etiqueta" type="button" aria-expanded="false" aria-label="Ampliar foto real: chaleco dorado y plastrón verde oliva"><img src="img/real1.webp" width="250" height="300" alt="" loading="lazy" draggable="false"><span>Foto real</span></button>
+          <h3>Dorado y oliva</h3><p>Chaqueta negra, chaleco dorado, plastrón y pañuelo verde oliva.</p></li>
+        <li><img class="prenda" src="img/novio2.webp" width="760" height="1220" alt="" loading="lazy" draggable="false">
+          <button class="etiqueta" type="button" aria-expanded="false" aria-label="Ampliar foto real: plastrón y pañuelo rojos sobre chaqueta negra"><img src="img/real2.webp" width="250" height="300" alt="" loading="lazy" draggable="false"><span>Foto real</span></button>
+          <h3>Negro y rojo</h3><p>Traje y chaleco negros, con plastrón y pañuelo rojos.</p></li>
+        <li><img class="prenda" src="img/novio3.webp" width="760" height="1220" alt="" loading="lazy" draggable="false">
+          <button class="etiqueta" type="button" aria-expanded="false" aria-label="Ampliar foto real: frac negro con solapas de satín"><img src="img/real3.webp" width="250" height="300" alt="" loading="lazy" draggable="false"><span>Foto real</span></button>
+          <h3>De etiqueta</h3><p>Solapa de satín, camisa blanca y humita del mismo tono.</p></li>
+        <li><img class="prenda" src="img/novio4.webp" width="760" height="1220" alt="" loading="lazy" draggable="false">
+          <button class="etiqueta" type="button" aria-expanded="false" aria-label="Ampliar foto real: chaqueta gris con plastrón y pañuelo rosados"><img src="img/real4.webp" width="250" height="300" alt="" loading="lazy" draggable="false"><span>Foto real</span></button>
+          <h3>Gris y rosado</h3><p>Traje y chaleco grises, con plastrón y pañuelo rosados.</p></li>
+        <li><img class="prenda" src="img/novio5.webp" width="760" height="1220" alt="" loading="lazy" draggable="false">
+          <button class="etiqueta" type="button" aria-expanded="false" aria-label="Ampliar foto real: chaqueta negra con plastrón verde claro"><img src="img/real5.webp" width="250" height="300" alt="" loading="lazy" draggable="false"><span>Foto real</span></button>
+          <h3>Negro y verde claro</h3><p>Chaqueta negra, chaleco claro y plastrón verde.</p></li>
+        <li><img class="prenda" src="img/novio6.webp" width="760" height="1220" alt="" loading="lazy" draggable="false">
+          <button class="etiqueta" type="button" aria-expanded="false" aria-label="Ampliar foto real: chaleco y corbata dorados"><img src="img/real6.webp" width="250" height="300" alt="" loading="lazy" draggable="false"><span>Foto real</span></button>
+          <h3>Azul noche y dorado</h3><p>Traje azul noche con chaleco, corbata y pañuelo dorados.</p></li>
+      </ul>
+    </div>
   </section>
 
-  <section class="opiniones">
+  <section class="opiniones" id="opiniones">
     <h2>4,7 de 5 en Google, con 151 reseñas</h2>
+    <div class="huincha" id="huincha" aria-hidden="true"><div class="huincha-cinta"></div><b>4,7</b></div>
     <p>Lo que más repiten sus clientes en las reseñas recientes:</p>
     <ul>
       <li>Entregan en el plazo acordado.</li>
@@ -136,7 +125,7 @@
   </section>
 
   <section class="visita" id="visita">
-    <div>
+    <div class="visita-texto">
       <h2>Venga a tomarse las medidas</h2>
       <address>Av. Libertador Bernardo O’Higgins 949, local 71<br>Santiago Centro</address>
       <p class="estado" id="estado" hidden></p>
@@ -146,7 +135,8 @@
         <tr><th scope="row">Sábado</th><td>10:30 a 14:00</td></tr>
       </table>
       <div class="acciones">
-        <a class="boton" href="tel:+56990691385">Llamar al 9 9069 1385</a>
+        <a class="boton claro" href="tel:+56990691385">Llamar al 9 9069 1385</a>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Sastreria+Tailord+%26+ExE+Santiago" target="_blank" rel="noopener">Cómo llegar</a>
         <a class="enlace" href="https://www.instagram.com/tailord_sastreria/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
@@ -154,21 +144,8 @@
   </section>
 </main>
 
-<footer>
-  <p>Propuesta de diseño no solicitada, hecha por Impulse Studio para mostrar a Sastrería Tailord. Fotos y textos base: tailord.cl. Horario y valoración: Google Maps, 24 de diciembre de 2026.</p>
-</footer>
+<footer><p>Propuesta de diseño no solicitada, hecha por Impulse Studio para mostrar a Sastrería Tailord. Fotos y textos base: tailord.cl. Los trajes en 3D son ilustraciones. Horario y valoración: Google Maps, 24 de diciembre de 2026.</p></footer>
 
-<script>
-// Abierto o cerrado según la hora de Santiago. Horas en minutos desde medianoche.
-(() => {
-  const horario = {1:[630,1170],2:[630,1170],3:[630,1170],4:[630,1170],5:[630,1170],6:[630,840]};
-  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Santiago',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
-  const dia = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), min = +p.hour*60 + +p.minute;
-  const h = horario[dia], hm = m => `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
-  const e = document.getElementById('estado');
-  e.textContent = h && min>=h[0] && min<h[1] ? `Abierto ahora, hasta las ${hm(h[1])}` : h && min<h[0] ? `Cerrado, abre hoy a las ${hm(h[0])}` : 'Cerrado en este momento';
-  e.hidden = false;
-})();
-</script>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
